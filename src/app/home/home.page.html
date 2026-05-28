@@ -1,20 +1,43 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      {{titulo}} <!-- Interpolación -->
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-input
+    label= "Nueva tarea"
+    labelPlacement= "floating"
+    [(ngModel)]="nuevaTarea"> <!-- bananabox -->
+  </ion-input>
+  <ion-button expand="block" (click)="agregarTarea()">Agregar tarea</ion-button>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  @if (tareas.length === 0) {
+    <p>No hay tareas cargadas.</p>
+  } 
+  @if (tareas.length > 0) {
+    <ion-list>
+      @for (tarea of tareas; track $index) {
+      <ion-item>
+        <ion-checkbox
+          slot="start";
+          [checked]="tarea.completada";
+          (ionChange)="cambiarEstado($index)">
+        </ion-checkbox>
+        <ion-label [class.completada]="tarea.completada">
+          {{tarea.texto}}
+        </ion-label> <!-- Data binding - interpolación-->
+        <ion-button 
+          slot="end"
+          color="danger"
+          (click) = "eliminarTarea($index)">
+          Eliminar
+        </ion-button>
+      </ion-item>
+    }
+    </ion-list>
+  }
+
 </ion-content>
